@@ -1,8 +1,8 @@
 % =====================================================================
 %  CI-3661 — Tarea 2 (Prolog) — Septiembre–Diciembre 2026
 %  Problema 1: prelaciones
-%  Nombre:
-%  Carnet:
+%  Nombre: Gaston Garcia
+%  Carnet: 1910668
 % =====================================================================
 :- encoding(utf8).
 :- dynamic prela/2.     % para que las pruebas puedan agregar un ciclo
@@ -15,6 +15,9 @@ prela(ma1111, ci2525).
 prela(ci2525, ci2526).
 prela(ci2525, ci2611).
 prela(ci2526, ci2527).
+
+prela(ci2526, ma1111).
+
 prela(ci2611, ci2612).
 prela(ci2612, ci2613).
 prela(ci2612, ci3641).
@@ -27,10 +30,33 @@ prela(ci3725, ci4721).
 
 % ------------------------------------------------- tus predicados
 
-% prelacion_total(?A, ?B)
+prelacion_total(A, B) :- prela(A, B).
+prelacion_total(A, B) :-
+    prela(A, C),
+    prelacion_total(C, B).
 
-% cadena(?A, ?B, ?Camino)
 
-% no_miembro(+X, +Lista)
+cadena(A, B, Camino) :-
+    camino_dfs(A, B, [A], Inversa),
+    reverse(Inversa, Camino).
 
-% cadena_segura(+A, ?B, ?Camino)
+camino_dfs(A, A, Visitados, Visitados).
+camino_dfs(A, B, Visitados, Camino):-
+    prela(A, C),
+    camino_dfs(C, B, [C | Visitados], Camino).
+    
+
+no_miembro(_, []).
+no_miembro(X, [Y | Resto]) :-
+    X \== Y, no_miembro(X, Resto).
+
+cadena_segura(A, B, Camino) :-
+    camino_dfs_seguro(A, B, [A], Inversa),
+    reverse(Inversa, Camino).
+
+camino_dfs_seguro(A, A, Visitados, Visitados).
+camino_dfs_seguro(A, B, Visitados, Camino):-
+    prela(A, C),
+    no_miembro(C, Visitados),
+    camino_dfs(C, B, [C | Visitados], Camino).
+    
