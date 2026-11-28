@@ -1,8 +1,8 @@
 % =====================================================================
 %  CI-3661 — Tarea 2 (Prolog) — Septiembre–Diciembre 2026
 %  Problema 2: base de datos académica
-%  Nombre:
-%  Carnet:
+%  Nombre: Gaston Garcia
+%  Carnet: 1910668
 % =====================================================================
 :- encoding(utf8).
 
@@ -46,14 +46,23 @@ requisitos(ci2525, [ma1111]).
 
 % ------------------------------------------------- Problema 2
 
-% profesor_de(?Profesor, ?Estudiante)
+profesor_de(Profesor, Estudiante):-
+    dicta(Profesor, X), cursa(Estudiante, X).
 
-% aprobado(?Estudiante, ?Materia)
+aprobado(Estudiante, Materia) :-
+    cursa(Estudiante, Materia), nota(Estudiante, Materia, X), X >= 50.
 
-% aplazado(?Estudiante)
+aplazado(Estudiante) :-
+    nota(Estudiante, _, X), X < 50.
 
-% aprobo_todas(?Estudiante, +Materias)
+aprobo_todas(_, []).
+aprobo_todas(Estudiante, [Materia | Materias]) :-
+    nota(Estudiante, Materia, X), X >= 50,
+    aprobo_todas(Estudiante, Materias).
 
-% puede_inscribir(?Estudiante, ?Materia)
 
-% companeros(?E1, ?E2)
+puede_inscribir(Estudiante, Materia) :-
+    requisitos(Materia, Req), aprobo_todas(Estudiante, Req). 
+
+companeros(E1, E2):-
+    cursa(E1, M), cursa(E2, M), E1 \== E2.

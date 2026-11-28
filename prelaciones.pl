@@ -15,9 +15,6 @@ prela(ma1111, ci2525).
 prela(ci2525, ci2526).
 prela(ci2525, ci2611).
 prela(ci2526, ci2527).
-
-prela(ci2526, ma1111).
-
 prela(ci2611, ci2612).
 prela(ci2612, ci2613).
 prela(ci2612, ci3641).
@@ -30,10 +27,10 @@ prela(ci3725, ci4721).
 
 % ------------------------------------------------- tus predicados
 
-prelacion_total(A, B) :- prela(A, B).
 prelacion_total(A, B) :-
     prela(A, C),
     prelacion_total(C, B).
+prelacion_total(A, B) :- prela(A, B).
 
 
 cadena(A, B, Camino) :-

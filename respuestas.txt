@@ -1,0 +1,77 @@
+PARTE A
+problema 1.c:
+
+ ¿Qué pasa con la consulta prelacion_total(ma1111, X) si se piden todas las respuestas con ;? 
+pasa que ma1111 es la raiz del arbol de prelaciones, es decir, cada materia tiene como ancestro a ma1111, asi que la funcion mustra todas las materias:
+
+75 ?- prelacion_total(ma1111, X).
+X = ma1112 ;
+X = ci2525 ;
+X = ci2526 ;
+X = ci2611 ;
+X = ci2527 ;
+X = ci3725 ;
+X = ci4721 ;
+X = ci2612 ;
+X = ci2613 ;
+X = ci3641 ;
+X = ci3661 ;
+X = ci3825 ;
+X = ci3661 ;
+X = ci3725 ;
+X = ci4721 ;
+false.
+
+y no parecece mostrsrlo ni en dfs ni en bfs. tenemos un camino que es ma1111 -> ci2525
+y ci2525 tiene 2 hijos: ci2526 y ci2611, y los muestra asi, como un recorrido por capas
+pero luego cae en ci2526 -> ci2527 -> ci3725 cuadno debio de mostrar antes de ci3725 el hijo
+de ci2611, que es ci2612.
+
+¿Y con prelacion_total(ci3661, ma1111)? Explica por qué, en términos del árbol de búsqueda, no solo qué observas.
+
+En este caso muestra directamente false. El recorrido que hace prolog lo hace de raiz a hijos
+pero sin un orden aparente.
+
+
+¿Cambia algo si inviertes el orden de las dos cláusulas de tu prelacion_total? 
+¿Y si inviertes el orden de los objetivos en la cláusula recursiva? Pruébalo y explícalo.
+
+
+problema 2.c:
+¿cuántas veces responde aplazado(kyoko) si pides más respuestas con ;? ¿Por qué? ¿Es un error?
+
+responde 2 veces true (una de una y la otra con ;), y no es un error pues ella raspo las 2 materias que ha visto
+
+
+problema 2.e:
+
+¿por qué companeros(madoka, homura) tiene éxito más de una vez? 
+porque madoka y homura hansido companeras en mas de una materia, tenemos que
+en la seccion de cursa que madoka y homura han visto ci2613 y ci3661
+
+¿Qué pasa si la condición E1 \== E2 va al principio de la regla en vez de al final?
+no va a eliminar a el mismo estudiante del resultado, por ejemplo, con esa ecpresion de primero sale:
+
+106 ?- companeros(madoka, M).
+M = madoka ;
+M = kyoko ;
+M = madoka ;
+M = homura ;
+M = sayaka ;
+M = madoka ;
+M = homura ;
+M = sayaka.
+
+osea, madoka ha sido companera de madoka en las tres asignaturas que ha visto con ella misma :p. Y es 
+que si dejo E1 \== E2 al principio, si esta buscando dos "cosa" que son distintos, pero
+en este caso madoka es distinto de M y M en ese momento no tenia ningun valor, tonces directamente son diferentes.
+cuando E1 \== E2 esta al final, ellos ya tienen un valor cada uno, y la comparacion ahora si es 
+madoka \== madoka. y el resultao nuevo da esto:
+
+108 ?- companeros(madoka, M).
+M = kyoko ;
+M = homura ;
+M = sayaka ;
+M = homura ;
+M = sayaka.
+
