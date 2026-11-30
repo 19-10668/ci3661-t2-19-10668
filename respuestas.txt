@@ -75,3 +75,5 @@ M = sayaka ;
 M = homura ;
 M = sayaka.
 
+
+problema 3.c:
