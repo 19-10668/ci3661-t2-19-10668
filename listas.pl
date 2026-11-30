@@ -10,29 +10,31 @@
 compriCompa(Lista, Resultado) :-
     comprimir(Lista, [], Acc),
     reverse(Acc, Resultado).
+
 comprimir([], [], []).
 comprimir([], Accu, Accu).
 comprimir([X | Xs], [], Accu) :-
-    write(X),
-    nl,
     comprimir(Xs, [X-1], Accu).
 comprimir([X | Xs], [X-N | Resto], Accu) :-
-    write(X),
-    write(N),
-    nl,
     Acc is N + 1,
     comprimir(Xs, [X-Acc | Resto], Accu).
 comprimir([X | Xs], [Y-N | Resto], Accu) :-
     X \== Y,
-    write(X),
-    write(N),
-    write(Y),
-    nl,
     comprimir(Xs, [X-1 | [Y-N | Resto]], Accu).
 
 
-% [a,a,a,a,r,r,a,a,v]
-% [a-4, r-2, a-2, v-1]
+
+expandir([], []).
+expandir([X-N | Resto], ListaDescomprimida) :-
+    repetirElem(X, N, Cabeza),
+    expandir(Resto, Cola),
+    append(Cabeza, Cola, ListaDescomprimida).
+
+repetirElem(_, 0, []) :- !.
+repetirElem(X, N, [X | Xs]) :-
+    N > 0,
+    N1 is N - 1,
+    repetirElem(X, N1, Xs).
 
 
 
@@ -40,7 +42,3 @@ comprimir([X | Xs], [Y-N | Resto], Accu) :-
 
 
 
-
-
-
-% expandir(+Comprimida, ?Lista)
