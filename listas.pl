@@ -6,7 +6,11 @@
 % =====================================================================
 :- encoding(utf8).
 
-
+% la creacion magnifica, producto de arduo sufrimiento del total no entendimiento
+% de la sintaxis de Prolog, me queda claro que no me va a gustar el proyecto, sea lo que sea
+% esta muy chevere que sea capaz de hacer bactraking y que literalmente estamos programando en logica
+% pero ya me veo que para hacer un programa que sirva para algo voy a parir trillizos y un cuarto
+% bebe negro
 comprimir(Lista, Resultado) :-
     comprimirCompa(Lista, [], Acc),
     reverse(Acc, Resultado).
@@ -23,7 +27,7 @@ comprimirCompa([X | Xs], [Y-N | Resto], Accu) :-
     comprimirCompa(Xs, [X-1 | [Y-N | Resto]], Accu).
 
 
-
+% y bueno esta salio muy facil despues de lograr la logica de comprimir
 expandir([], []).
 expandir([X-N | Resto], ListaDescomprimida) :-
     repetirElem(X, N, Cabeza),

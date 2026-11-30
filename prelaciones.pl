@@ -27,12 +27,13 @@ prela(ci3725, ci4721).
 
 % ------------------------------------------------- tus predicados
 
+% aqui me base directamentee en uno de los ejemplos ed las laminas
 prelacion_total(A, B) :-
     prela(A, C),
     prelacion_total(C, B).
 prelacion_total(A, B) :- prela(A, B).
 
-
+% y aqui tambien jeje
 cadena(A, B, Camino) :-
     camino_dfs(A, B, [A], Inversa),
     reverse(Inversa, Camino).
@@ -47,6 +48,7 @@ no_miembro(_, []).
 no_miembro(X, [Y | Resto]) :-
     X \== Y, no_miembro(X, Resto).
 
+% y aqui tambien x2
 cadena_segura(A, B, Camino) :-
     camino_dfs_seguro(A, B, [A], Inversa),
     reverse(Inversa, Camino).
