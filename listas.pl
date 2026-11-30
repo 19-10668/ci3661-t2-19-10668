@@ -7,20 +7,20 @@
 :- encoding(utf8).
 
 
-compriCompa(Lista, Resultado) :-
-    comprimir(Lista, [], Acc),
+comprimir(Lista, Resultado) :-
+    comprimirCompa(Lista, [], Acc),
     reverse(Acc, Resultado).
 
-comprimir([], [], []).
-comprimir([], Accu, Accu).
-comprimir([X | Xs], [], Accu) :-
-    comprimir(Xs, [X-1], Accu).
-comprimir([X | Xs], [X-N | Resto], Accu) :-
+comprimirCompa([], [], []).
+comprimirCompa([], Accu, Accu).
+comprimirCompa([X | Xs], [], Accu) :-
+    comprimirCompa(Xs, [X-1], Accu).
+comprimirCompa([X | Xs], [X-N | Resto], Accu) :-
     Acc is N + 1,
-    comprimir(Xs, [X-Acc | Resto], Accu).
-comprimir([X | Xs], [Y-N | Resto], Accu) :-
+    comprimirCompa(Xs, [X-Acc | Resto], Accu).
+comprimirCompa([X | Xs], [Y-N | Resto], Accu) :-
     X \== Y,
-    comprimir(Xs, [X-1 | [Y-N | Resto]], Accu).
+    comprimirCompa(Xs, [X-1 | [Y-N | Resto]], Accu).
 
 
 
