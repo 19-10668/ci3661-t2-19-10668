@@ -118,4 +118,4 @@ y asi hasta que se me acabe la memoria, es decir, no va a terminar
 si podria escribirse un solo predicado que funcione bien en ambos modos, lo que tendriamos que hacer es
 detectar en que caso estamos mediante el pattern matching de los parametros, es decir, en mi codigo habrian
 dos verciones de comprimir que hagan pattern matching para saber cual de los dos parametros es la listas
-normal y poder mandarla correctamente a comprimirCompa.
+normal y poder mandarla correctamente a comprimirCompa. 
