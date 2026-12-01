@@ -77,3 +77,45 @@ M = sayaka.
 
 
 problema 3.c:
+(+, +) la consulta fue: comprimir([1,9,1,0,6,6,8], [1-1, 9-1, 1-1, 0-1, 6-2, 8-1]).
+y responduo: true; false
+
+(+, -) la consulta fue comprimir([1,9,1,0,6,6,8], A).
+y respondio: [1-1, 9-1, 1-1, 0-1, 6-2, 8-1]; false
+
+(-, +) la consulta fue comprimir(A, [1-1, 9-1, 1-1, 0-1, 6-2, 8-1]).
+el resultado es que se queda pegado (no termina), lo que quiere decir que o tengo mal construida la recursion,
+o el backtracking es infinito
+
+(-, -) la consulta es comprimir(A, C).
+la respuesta es:
+A = C, C = [] ;
+A = C, C = [] ;
+A = [_A],
+C = [_A-1] ;
+A = [_A, _A],
+C = [_A-2] ;
+A = [_A, _A, _A],
+C = [_A-3] ;
+A = [_A, _A, _A, _A],
+C = [_A-4] ;
+A = [_A, _A, _A, _A, _A],
+C = [_A-5] ;
+A = [_A, _A, _A, _A, _A, _A],
+C = [_A-6] ;
+A = [_A, _A, _A, _A, _A, _A, _A],
+C = [_A-7] ;
+A = [_A, _A, _A, _A, _A, _A, _A, _A],
+C = [_A-8] ;
+A = [_A, _A, _A, _A, _A, _A, _A, _A, _A],
+C = [_A-9] ;
+A = [_A, _A, _A, _A, _A, _A, _A, _A, _A|…],
+C = [_A-10] 
+y asi hasta que se me acabe la memoria, es decir, no va a terminar
+
+¿se puede escribir un solo predicado que funcione bien en los modos (+,-) y (-,+)? ¿Qué habría que cambiar en el tuyo?
+
+si podria escribirse un solo predicado que funcione bien en ambos modos, lo que tendriamos que hacer es
+detectar en que caso estamos mediante el pattern matching de los parametros, es decir, en mi codigo habrian
+dos verciones de comprimir que hagan pattern matching para saber cual de los dos parametros es la listas
+normal y poder mandarla correctamente a comprimirCompa.
